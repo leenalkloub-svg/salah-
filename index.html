@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styel.css">
+    <title>Document</title>
+
+    <script>
+        (function () {
+            const preferredUrl = window.axiosLibraryUrl || window.axiosUrl || '/node_modules/axios/dist/axios.js';
+            const fallbackUrl = 'https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js';
+
+            function loadScript(src, onLoad, onError) {
+                const existing = document.querySelector('script[src="' + src + '"]');
+                if (existing) {
+                    if (existing.dataset.loaded === 'true') {
+                        onLoad && onLoad();
+                        return;
+                    }
+
+                    existing.addEventListener('load', () => {
+                        existing.dataset.loaded = 'true';
+                        onLoad && onLoad();
+                    }, { once: true });
+                    existing.addEventListener('error', onError || (() => {}), { once: true });
+                    return;
+                }
+
+                const script = document.createElement('script');
+                script.src = src;
+                script.onload = function () {
+                    this.dataset.loaded = 'true';
+                    onLoad && onLoad();
+                };
+                script.onerror = onError || function () {
+                    console.error('Failed to load axios from', src);
+                };
+                document.head.appendChild(script);
+            }
+
+            function loadTimerScript() {
+                const timerScript = document.createElement('script');
+                timerScript.src = 'timer.js';
+                document.body.appendChild(timerScript);
+            }
+
+            loadScript(preferredUrl, loadTimerScript, function () {
+                loadScript(fallbackUrl, loadTimerScript, function () {
+                    console.error('Failed to load axios from both local and CDN sources.');
+                });
+            });
+        })();
+    </script>
+</head>
+<body>
+    <div id="main">
+
+        <!-- Search Section -->
+        <div id="satch" class="card search-card">
+            <div id="sirch">
+                <input id="inp" type="text" placeholder="Search city">
+                <button id="but" type="button">Search</button>
+            </div>
+            
+            <div>
+                <h1 id="cityName">السلط</h1>
+            </div>
+            <div>
+                <h2 id="dateDisplay">2/3/2060</h2>
+            </div>
+        </div>
+         <!-- // Search Section -->
+
+        <!-- timer section -->
+        <div id="salaho" class="card timer-card">
+
+             <div class="salah">
+                <div class="taxt">
+                    <h1 class="titleSlah">الفجر</h1>
+                </div>
+                <div class="numbar">
+               <h2 class="timeSlah" id="fajertim">2:50</h2>
+                </div>
+             </div>
+
+
+
+
+              <div class="salah">
+                <div class="taxt">
+                    <h1 class="titleSlah">الشروق</h1>
+                </div>
+                <div class="numbar">
+               <h2 class="timeSlah" id="sanrais">2:50</h2>
+                </div>
+             </div>
+
+
+
+
+              <div class="salah">
+                <div class="taxt">
+                    <h1 class="titleSlah">الظهر</h1>
+                </div>
+                <div class="numbar">
+               <h2 class="timeSlah" id="dhor">2:50</h2>
+                </div>
+             </div>
+
+
+
+              <div class="salah">
+                <div class="taxt">
+                    <h1 class="titleSlah">العصر</h1>
+                </div>
+                <div class="numbar">
+               <h2 class="timeSlah" id="aser">2:50</h2>
+                </div>
+             </div>
+
+
+
+              <div class="salah">
+                <div class="taxt">
+                    <h1 class="titleSlah">المغرب</h1>
+                </div>
+                <div class="numbar">
+               <h2 class="timeSlah" id="makreb">2:50</h2>
+                </div>
+             </div>
+
+
+              <div class="salah">
+                <div class="taxt">
+                    <h1 class="titleSlah">العشاء</h1>
+                </div>
+                <div class="numbar">
+               <h2 class="timeSlah" id="ishah">2:50</h2>
+                </div>
+             </div>
+
+           
+        </div>
+        <!-- // timer section -->
+
+    </div>
+    
+</body>
+</html>
